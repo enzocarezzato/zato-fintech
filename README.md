@@ -17,7 +17,7 @@ O projeto em si é uma fintech: um assistente financeiro pessoal que ajuda o usu
 | Backend    | Java 21 · Spring Boot 3.3.5 · Maven               |
 | Banco      | Oracle (instância da FIAP)                        |
 | Frontend   | React 19 · TypeScript · Vite · React Router       |
-| Testes     | Insomnia (API) · Cypress E2E *(em breve)*         |
+| Testes     | Postman e Insomnia (API) · Cypress E2E *(em breve)* |
 | Estilo     | CSS próprio · Fonte Inter · Verde `#047857`       |
 
 ---
@@ -42,9 +42,13 @@ zato-fintech/
 ├── docs/
 │   ├── sql/
 │   │   └── create-tables.sql                 # Script de criação das tabelas e sequences
-│   └── testes-api-insomnia/
-│       ├── insomnia-collection.yaml          # Collection para importar no Insomnia
-│       └── *.png                             # Prints de cada teste
+│   ├── testes-api-insomnia/
+│   │   ├── insomnia-collection.yaml          # Collection para importar no Insomnia
+│   │   └── *.png                             # Prints de cada teste
+│   └── testes-api-postman/
+│       ├── Zato_API.postman_collection.json  # 25 requisições com 42 testes automatizados
+│       ├── Local.postman_environment.json    # Variável baseUrl (localhost:8080)
+│       └── README.md                         # O que é testado e como rodar
 ├── frontend/                                 # SPA em React + TypeScript (Vite)
 │   ├── src/
 │   │   ├── components/                       # Layout, Sidebar, PageHeader e formulários
@@ -316,6 +320,23 @@ Agora a resposta também explica o motivo, por exemplo: `"message": "Tipo invál
 
 ---
 
+## 🤖 Testes automatizados de API (Postman)
+
+Depois dos testes manuais no Insomnia, recriei os cenários no Postman com **testes automatizados** escritos em JavaScript (`pm.test`). Em vez de conferir cada resposta no olho, cada requisição verifica sozinha o status, os dados devolvidos e se a senha não aparece na resposta.
+
+**Resultado no Collection Runner: 25 requisições, 42 testes, 42 passando.**
+
+O que pratiquei:
+
+- **Teste de regressão:** a collection inteira roda com um clique no Runner, então toda mudança no backend pode ser conferida em segundos.
+- **Dados de teste próprios:** o e-mail do usuário é gerado a cada execução, então os testes podem rodar quantas vezes for preciso.
+- **Variáveis encadeadas:** os ids criados (usuário, conta, transação, meta e desejo) são guardados e usados nas requisições seguintes, sem ids fixos.
+- **Segurança no login:** senha errada e e-mail inexistente devolvem o mesmo **401**, para não revelar quais e-mails estão cadastrados.
+
+A collection e o passo a passo para rodar estão em [`docs/testes-api-postman`](docs/testes-api-postman).
+
+---
+
 ## ✅ Status do projeto
 
 - [x] Protótipo no Figma (5 telas desktop)
@@ -324,6 +345,7 @@ Agora a resposta também explica o motivo, por exemplo: `"message": "Tipo invál
 - [x] Backend Spring Boot com CRUD completo (5 entidades)
 - [x] Conexão com Oracle validada
 - [x] Testes de API documentados (Insomnia)
+- [x] Testes automatizados de API com Postman (42 testes)
 - [x] Tratar erros de validação (400 e 409 no lugar de 500)
 - [x] Endpoint de login (sem devolver a senha nas respostas)
 - [x] Frontend em React (Vite + React Router)
