@@ -53,6 +53,7 @@ const LoginPage = () => {
         <label htmlFor="email">E-mail</label>
         <input
           id="email"
+          data-test="campo-email"
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -63,6 +64,7 @@ const LoginPage = () => {
         <label htmlFor="senha">Senha</label>
         <input
           id="senha"
+          data-test="campo-senha"
           type="password"
           value={senha}
           onChange={(e) => setSenha(e.target.value)}
@@ -70,9 +72,9 @@ const LoginPage = () => {
           required
         />
 
-        {erro && <p className="mensagem-erro">{erro}</p>}
+        {erro && <p className="mensagem-erro" data-test="mensagem-erro">{erro}</p>}
 
-        <button type="submit" className="botao" disabled={carregando}>
+        <button type="submit" className="botao" data-test="botao-entrar" disabled={carregando}>
           {carregando ? 'Entrando...' : 'Entrar'}
         </button>
       </form>
