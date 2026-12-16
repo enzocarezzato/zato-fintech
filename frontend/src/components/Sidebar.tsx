@@ -49,7 +49,7 @@ const Sidebar = () => {
             <span className="sidebar-usuario-email">{usuario.email}</span>
           </div>
         )}
-        <button type="button" className="sidebar-sair" onClick={handleSair}>
+                <button type="button" className="sidebar-sair" data-test="botao-sair" onClick={handleSair}>
           Sair
         </button>
       </div>
